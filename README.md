@@ -1,6 +1,6 @@
-# alskaik · Security portfolio
+# alshaik · Security portfolio
 
-A responsive, static portfolio with a violet halftone illustration, individual project pages, and a credentials section. The site follows the visitor’s system theme. A small local script enables the theme button and saves its setting in the visitor’s browser. All portfolio content and navigation also work with JavaScript disabled. The build uses Node.js built-ins and requires no package installation.
+A responsive, static portfolio with a violet halftone illustration, individual project pages, and a credentials section. The site follows the visitor’s system theme. The native theme switch works with JavaScript disabled. A small local script remembers the selected palette across pages when browser storage is available. All portfolio content and navigation also work with JavaScript disabled. The build uses Node.js built-ins and requires no package installation.
 
 ## Start here
 

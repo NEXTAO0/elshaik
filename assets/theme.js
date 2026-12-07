@@ -1,24 +1,25 @@
+// CSS handles the switch. This script remembers an explicit color preference.
 (() => {
-  const root = document.documentElement;
+  const control = document.getElementById('theme');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
   const key = 'portfolio-theme';
-  let selected;
-  try { selected = localStorage.getItem(key); } catch {}
-  if (selected === 'light' || selected === 'dark') root.dataset.theme = selected;
+  let choice;
+  try { choice = localStorage.getItem(key); } catch {}
 
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('#theme');
-    function update() {
-      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
-      button.setAttribute('aria-pressed', String(dark));
-    }
-    button.hidden = false;
-    update();
-    system.addEventListener('change', update);
-    button.addEventListener('click', () => {
-      root.dataset.theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
-      try { localStorage.setItem(key, root.dataset.theme); } catch {}
-      update();
-    });
+  function restore() {
+    control.checked = (choice === 'dark' || choice === 'light') &&
+      (choice === 'dark') !== system.matches;
+  }
+
+  restore();
+  control.addEventListener('change', () => {
+    choice = system.matches !== control.checked ? 'dark' : 'light';
+    try { localStorage.setItem(key, choice); } catch {}
+  });
+  if (system.addEventListener) system.addEventListener('change', restore);
+  else if (system.addListener) system.addListener(restore);
+  window.addEventListener('pageshow', () => {
+    try { choice = localStorage.getItem(key) ?? choice; } catch {}
+    restore();
   });
 })();
