@@ -1,7 +1,7 @@
 {
   "name": "alskaik",
   "role": "Web application pentester",
-  "intro": "I’m alskaik, a web application pentester. I study how applications handle trust, then turn what I learn into practical field notes.",
+  "intro": "I explore the trust decisions inside web applications. These are my projects, field notes, and bug bounty research.",
   "about": "I work on authorized web application testing and bug bounty research. I’m especially interested in what happens between a browser, an application, and the services it depends on.",
   "profileLinks": [],
   "certificates": []

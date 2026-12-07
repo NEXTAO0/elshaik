@@ -1,6 +1,6 @@
 # alskaik · Security portfolio
 
-A responsive, static portfolio with original wireframe illustrations, individual project pages, and a credentials section. The public pages run without JavaScript, third-party embeds, analytics, cookies, or an application database. The build uses Node.js built-ins and requires no package installation.
+A responsive, static portfolio with a violet halftone illustration, individual project pages, and a credentials section. The site follows the visitor’s system theme. A small local script enables the theme button and saves its setting in the visitor’s browser. All portfolio content and navigation also work with JavaScript disabled. The build uses Node.js built-ins and requires no package installation.
 
 ## Start here
 
@@ -41,7 +41,7 @@ Use the issuer's public verification URL or omit the url field. For another cert
 
 - **New project** — copy an entire entry in `content/work.json`. Set a unique lowercase slug using letters, numbers, and hyphens. Edit the title, category, summary, and sections. Choose flow, layers, or register for the artwork. Move entries to set their display order. An optional top-level `url` on the entry adds an “Open project” button for a public repository or live project.
 - **Profile links** — add entries to `profileLinks` in `content/profile.json`, for example `{"label":"GitHub","url":"https://github.com/YOUR-USERNAME"}`. They appear under About me.
-- **Appearance** — edit `assets/style.css`. The illustrations and logo are local assets.
+- **Appearance** — edit `assets/style.css`. The homepage illustration is assets/halftone.png. Both theme palettes are defined at the top of the stylesheet.
 - **Undo an edit** — revert the associated Git commit and push. The next successful production build publishes that version.
 
 ## Preview locally
@@ -59,7 +59,7 @@ On Windows, use `py -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open
 
 The public site has no edit endpoint. Changes go through GitHub or your Vercel account. Keep your GitHub account as the only repository writer and your Vercel account as the only project administrator. Review connected apps and deployment tokens. Enable multifactor authentication for GitHub, Vercel, and the domain registrar. Store recovery codes privately. Protecting the registrar matters because DNS controls where visitors are sent.
 
-Only generated pages and the six allowlisted assets enter the deployment. The build escapes content and accepts absolute HTTPS links without embedded credentials. Everything placed on the public pages, including credential links, is visible to visitors. Keep private evidence, access tokens and unpublished reports outside this folder.
+Only generated pages and the three allowlisted assets enter the deployment. The build escapes content and accepts absolute HTTPS links without embedded credentials. Everything placed on the public pages, including credential links, is visible to visitors. Keep private evidence, access tokens and unpublished reports outside this folder.
 
 The supplied Vercel headers restrict browser resource loading, framing, forms, referrers, and sensitive browser permissions. After connecting your domain, inspect the actual production response with `curl -I https://YOUR-DOMAIN`. Confirm HTTPS and the Content-Security-Policy header on the home page and a project URL. If you host somewhere else, configure the equivalent headers there.
 
