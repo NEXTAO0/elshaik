@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "payment-trust",
+    "category": "Design study",
+    "title": "Where checkout trust lives",
+    "summary": "Mapping the decisions between a storefront and its payment provider.",
+    "art": "flow",
+    "sections": [
+      {"heading":"One order, two accounts of what happened", "text":"A checkout page can display a success message while the merchant is still waiting for confirmation. I start a payment review by identifying which service owns each decision. The browser can describe what the customer saw. The merchant needs its own record of what the provider confirmed."},
+      {"heading":"A review map", "text":"My sketch has three columns: browser, merchant, and payment provider. I place each state change in the column that owns it. For an order marked paid, I look for a matching order reference, amount, currency, and authenticated provider confirmation."},
+      {"heading":"What belongs in the notes", "text":"I record the expected transition, the observed transition, and the evidence connecting them. This is a design study. It makes no claim about a particular merchant or a confirmed vulnerability."}
+    ]
+  },
+  {
+    "slug":"evidence-notes","category":"Field guide","title":"From observation to evidence",
+    "summary":"A compact way to keep a testing journal clear and reproducible.","art":"layers",
+    "sections":[
+      {"heading":"Keep the first observation small","text":"I start with one sentence describing what I saw, along with the time and the relevant application state. Then I write down what I expected and why. Keeping those entries separate makes it easier to revisit an early assumption."},
+      {"heading":"Give each claim a reference","text":"A good note points to a specific piece of authorized, redacted evidence. I use a short reference for the relevant request, screen, or application event and record what that artifact establishes. An open question stays an open question until the evidence answers it."}
+    ]
+  },
+  {
+    "slug":"report-outline","category":"Template","title":"A clearer bug bounty report",
+    "summary":"A report outline that connects an observation to its impact.","art":"register",
+    "sections":[
+      {"heading":"Summary and scope","text":"Name the affected feature and describe the observed behavior in one sentence. Identify the authorized scope and the account roles involved. Use placeholders for private identifiers."},
+      {"heading":"Expected behavior and evidence","text":"Describe the expected control and the actual outcome. Include only the redacted evidence a reviewer needs to understand the difference. Add the observation time and explain any setup that matters."},
+      {"heading":"Impact and limits","text":"State the consequence you observed. Keep possible downstream effects in a separate paragraph and label them as hypotheses. Finish with any unanswered questions and a concise suggestion for the control owner."}
+    ]
+  }
+]

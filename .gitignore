@@ -1,0 +1,5 @@
+dist/
+.portfolio-build-*/
+.vercel/
+.env*
+.DS_Store
